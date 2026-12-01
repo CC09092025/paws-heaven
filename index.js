@@ -1,6 +1,7 @@
 // index.js: the Job List Checker
 const fs = require("fs");
 const _ = require("lodash");
+const validateTaskName = require("./validateTaskName");
 
 let fileName = process.argv[2];
 if (fileName === undefined) {
@@ -15,10 +16,10 @@ let blankCount = 0;
 
 for (const line of lines) {
   const job = line.trim();
-  if (job === "") {
-    blankCount = blankCount + 1;
-  } else {
+  if (validateTaskName(job)) {
     jobs.push(_.capitalize(job));
+  } else {
+    blankCount = blankCount + 1;
   }
 }
 
