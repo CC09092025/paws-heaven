@@ -16,9 +16,11 @@ for (const line of lines) {
 
 const uniqueNames = _.uniq(names);
 
+fs.writeFileSync("jobs-clean.txt", "Volunteer report for " + fileName);
 console.log("Volunteer report for " + fileName);
 for (const name of uniqueNames) {
-  console.log("- " + name);
+  fs.appendFileSync("jobs-clean.txt", "- " + name + "\n");
+  console.log("\n- " + name);
 }
 
 console.log(uniqueNames.length + " volunteers");
