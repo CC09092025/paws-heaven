@@ -4,7 +4,7 @@
   "description": "Prints a tidy list of volunteer names",
   "main": "report.js",
   "scripts": {
-    "start": "node index.js volunteers.txt"
+    "start": "node report.js volunteers.txt"
   },
   "dependencies": {
     "lodash": "^4.17.21"

@@ -1,10 +1,10 @@
 // report.js: prints a tidy list of volunteer names
 const fs = require("fs");
-const _ = require("./lodash");
+const _ = require("lodash");
 const formatName = require("./helpers");
 
-const fileName = process.argv[1];
-const text = fs.readFileSync(fileName);
+const fileName = process.argv[2];
+const text = fs.readFileSync(fileName, "utf-8");
 const lines = text.split("\n");
 
 const names = [];
@@ -21,4 +21,4 @@ for (const name of uniqueNames) {
   console.log("- " + name);
 }
 
-document.getElementById("total").textContent = uniqueNames.length + " volunteers";
+console.log(uniqueNames.length + " volunteers");

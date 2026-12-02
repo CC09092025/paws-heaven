@@ -8,4 +8,4 @@ function formatName(name) {
   return fixed.join(" ");
 }
 
-module.export = formatName;
+module.exports = formatName;
