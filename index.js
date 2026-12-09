@@ -1,9 +1,13 @@
 const express = require("express");
 const app = express();
 
-app.get("/", (req, res) => {
-  res.send("Task Tracker API is running with nodemon.");
+app.use((req, res, next) => {
+  console.log(req.method + " " + req.path);
+  next();
 });
+
+app.use(express.static("public"));
+app.use(express.json());
 
 app.listen(3000, (error) => {
   if (error) {
