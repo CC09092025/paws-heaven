@@ -24,6 +24,25 @@ app.get("/tasks", (req, res) => {
   res.json(tasks);
 });
 
+app.patch("/tasks/:id", (req, res) => {
+  const id = Number(req.params.id);
+
+  const task = tasks.find((item) => item.id === id);
+
+  if (task === undefined) {
+    return res.status(404).json({ error: "Task not found." });
+  }
+
+  if (typeof req.body.completed !== "boolean") {
+    return res
+      .status(400)
+      .json({ error: "Completed status must be true or false." });
+  }
+
+  task.completed = req.body.completed;
+  res.json(task);
+});
+
 app.post("/tasks", (req, res) => {
   const title = req.body.title;
   if (!validateTaskName(title)) {
