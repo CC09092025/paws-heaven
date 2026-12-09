@@ -16,7 +16,16 @@ let tasks = [
 ];
 
 app.get("/tasks", (req, res) => {
+  if (req.query.completed === "true") {
+    return res.json(tasks.filter((task) => task.completed));
+  }
   res.json(tasks);
+});
+
+app.delete("/tasks/:id", (req, res) => {
+  const id = Number(req.params.id);
+  tasks = tasks.filter((task) => task.id !== id);
+  res.status(204).send();
 });
 
 app.listen(3000, (error) => {
