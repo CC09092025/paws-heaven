@@ -1,3 +1,4 @@
+const validateTaskName = require("./validateTaskName");
 const express = require("express");
 const app = express();
 
@@ -14,12 +15,24 @@ let tasks = [
   { id: 2, title: "Wash food bowls", completed: true },
   { id: 3, title: "Greet visitors", completed: false },
 ];
+let nextId = 4;
 
 app.get("/tasks", (req, res) => {
   if (req.query.completed === "true") {
     return res.json(tasks.filter((task) => task.completed));
   }
   res.json(tasks);
+});
+
+app.post("/tasks", (req, res) => {
+  const title = req.body.title;
+  if (!validateTaskName(title)) {
+    return res.status(400).json({ error: "Task name cannot be empty." });
+  }
+  const newTask = { id: nextId, title, completed: false };
+  nextId = nextId + 1;
+  tasks.push(newTask);
+  res.status(201).json(newTask);
 });
 
 app.delete("/tasks/:id", (req, res) => {
